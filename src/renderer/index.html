@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self';"
+  />
+  <title>VibeBuddy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="widget-root" class="size-M">
+    <!-- Character Stage -->
+    <div id="stage">
+      <canvas id="character-canvas" aria-label="VibeBuddy animated music companion"></canvas>
+    </div>
+
+    <!-- Inline Genre Override Popover -->
+    <div id="genre-popover" class="popover hidden" role="dialog" aria-label="Select genre vibe">
+      <div class="popover-title">Genre Vibe</div>
+      <div id="genre-chips" class="chip-grid"></div>
+    </div>
+
+    <!-- Inline Quick Settings Popover -->
+    <div id="settings-popover" class="popover hidden" role="dialog" aria-label="Widget settings">
+      <div class="popover-section">
+        <div class="popover-label">Character Theme</div>
+        <div id="palette-swatches" class="swatch-row"></div>
+      </div>
+
+      <div class="popover-section">
+        <div class="popover-label">Widget Size</div>
+        <div class="size-row">
+          <button class="seg-btn" data-size="S">S</button>
+          <button class="seg-btn" data-size="M">M</button>
+          <button class="seg-btn" data-size="L">L</button>
+        </div>
+      </div>
+
+      <div class="popover-section toggles">
+        <label class="toggle-row">
+          <span>Album-Art Glow</span>
+          <input type="checkbox" id="opt-album-glow" />
+        </label>
+        <label class="toggle-row">
+          <span>Live Beat Sync</span>
+          <input type="checkbox" id="opt-audio-sync" />
+        </label>
+        <label class="toggle-row">
+          <span>Demo Mode</span>
+          <input type="checkbox" id="opt-demo-mode" />
+        </label>
+        <label class="toggle-row">
+          <span>Always on Top</span>
+          <input type="checkbox" id="opt-always-on-top" />
+        </label>
+        <label class="toggle-row">
+          <span>Ghost Mode (Ctrl+Shift+G)</span>
+          <input type="checkbox" id="opt-click-through" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Frosted Glass Auto-Hide Mini HUD -->
+    <div id="hud" class="hud">
+      <div class="hud-top">
+        <div class="album-wrap" id="album-wrap">
+          <img id="album-art" alt="" class="hidden" />
+          <div id="album-fallback" class="album-fallback" aria-hidden="true">♪</div>
+        </div>
+
+        <div class="track-meta">
+          <div class="title-clip" id="title-clip">
+            <span id="track-title" class="track-title">Waiting for music…</span>
+          </div>
+          <div class="artist-row">
+            <span id="track-artist" class="track-artist">Play Spotify or YouTube Music</span>
+            <span id="source-badge" class="source-badge hidden">Spotify</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-pin" class="icon-btn" title="Pin mini player HUD">📌</button>
+          <button id="btn-settings" class="icon-btn" title="Quick settings">⚙</button>
+          <button id="btn-menu" class="icon-btn" title="More options">⋮</button>
+        </div>
+      </div>
+
+      <div class="hud-mid">
+        <button id="genre-pill" class="genre-pill" title="Click to switch or lock genre vibe">
+          <span id="genre-icon">☕</span>
+          <span id="genre-name">Lo-Fi</span>
+          <span id="genre-mode" class="genre-mode">Auto</span>
+        </button>
+
+        <div id="mini-visualizer" class="mini-visualizer" aria-hidden="true"></div>
+      </div>
+
+      <div class="hud-controls">
+        <button id="btn-prev" class="ctrl-btn" title="Previous track">⏮</button>
+        <button id="btn-play" class="ctrl-btn play-btn" title="Play / Pause">▶</button>
+        <button id="btn-next" class="ctrl-btn" title="Next track">⏭</button>
+        <span id="sync-status" class="sync-status">Idle</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="genres.js"></script>
+  <script src="palettes.js"></script>
+  <script src="audio-heuristics.js"></script>
+  <script src="audio-analyzer.js"></script>
+  <script src="character.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

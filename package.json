@@ -1,0 +1,50 @@
+{
+  "name": "vibebuddy-music-widget",
+  "version": "1.0.0",
+  "description": "This desktop widget for Windows shows an animated character with headphones that reacts to music genres and beats.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "node ./node_modules/electron/cli.js .",
+    "test": "node --test test/*.test.js",
+    "build": "node ./node_modules/electron-builder/cli.js --win portable",
+    "build:installer": "node ./node_modules/electron-builder/cli.js --win nsis"
+  },
+  "keywords": [
+    "music-player",
+    "desktop-widget",
+    "electron",
+    "smtc",
+    "spotify",
+    "youtube-music",
+    "chibi"
+  ],
+  "license": "MIT",
+  "build": {
+    "appId": "com.vibebuddy.widget",
+    "productName": "VibeBuddy",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "scripts/smtc-bridge.ps1",
+        "to": "smtc-bridge.ps1"
+      }
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
